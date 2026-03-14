@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String     @id @default(cuid())
+  name               String
+  email              String     @unique
+  passwordHash       String
+  role               Role
+  mustChangePassword Boolean    @default(false)
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  studentProfile     StudentProfile?
+  lessons            Lesson[]   @relation("TeacherLessons")
+  materials          Material[] @relation("TeacherMaterials")
+  notifications      Notification[]
+}
+
+model StudentProfile {
+  id          String      @id @default(cuid())
+  user        User        @relation(fields: [userId], references: [id])
+  userId      String      @unique
+  startDate   DateTime
+  status      StudentStatus @default(ACTIVE)
+  monthlyFee  Decimal?
+
+  lessons     Lesson[]    @relation("StudentLessons")
+  payments    Payment[]
+  materials   StudentMaterial[]
+}
+
+model Material {
+  id          String            @id @default(cuid())
+  title       String
+  description String?
+  classDate   DateTime?
+  filePath    String
+  createdAt   DateTime          @default(now())
+
+  teacher     User              @relation("TeacherMaterials", fields: [teacherId], references: [id])
+  teacherId   String
+
+  students    StudentMaterial[]
+  lessons     Lesson[]
+}
+
+model StudentMaterial {
+  id          String         @id @default(cuid())
+  student     StudentProfile @relation(fields: [studentId], references: [id])
+  studentId   String
+  material    Material       @relation(fields: [materialId], references: [id])
+  materialId  String
+  createdAt   DateTime       @default(now())
+}
+
+model Lesson {
+  id          String         @id @default(cuid())
+  date        DateTime
+  notes       String?
+
+  student     StudentProfile @relation("StudentLessons", fields: [studentId], references: [id])
+  studentId   String
+
+  teacher     User           @relation("TeacherLessons", fields: [teacherId], references: [id])
+  teacherId   String
+
+  material    Material?      @relation(fields: [materialId], references: [id])
+  materialId  String?
+}
+
+model Payment {
+  id          String         @id @default(cuid())
+  amount      Decimal
+  dueDate     DateTime
+  paidDate    DateTime?
+  status      PaymentStatus  @default(PENDING)
+  notes       String?
+  createdAt   DateTime       @default(now())
+
+  student     StudentProfile @relation(fields: [studentId], references: [id])
+  studentId   String
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  type        String
+  message     String
+  createdAt   DateTime @default(now())
+  readAt      DateTime?
+
+  user        User     @relation(fields: [userId], references: [id])
+  userId      String
+}
+
+enum Role {
+  TEACHER
+  STUDENT
+}
+
+enum StudentStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum PaymentStatus {
+  PAID
+  PENDING
+  LATE
+}
+

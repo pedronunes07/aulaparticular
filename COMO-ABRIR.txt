@@ -1,0 +1,23 @@
+COMO ABRIR O SITE
+=================
+
+Opção 1 - Duplo clique (recomendado)
+  1. Dê um duplo clique em: ABRIR-SITE.bat
+  2. Espere uns 15 segundos (a primeira vez pode demorar mais).
+  3. O navegador abrirá em http://localhost:3000
+
+Opção 2 - Pelo terminal (PowerShell ou CMD)
+  1. Abra o terminal NA PASTA do projeto.
+  2. Apague o cache (importante no OneDrive):
+       rmdir /s /q .next
+     Ou no PowerShell: Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue
+  3. Rode: npm run dev
+  4. Quando aparecer "Ready", abra: http://localhost:3000
+
+SE DER ERRO "EINVAL" ou "readlink"
+  O projeto está no OneDrive e a pasta .next fica corrompida.
+  Solução: apague a pasta .next e rode de novo.
+  - No terminal: rmdir /s /q .next   depois   npm run dev
+  - Ou use o ABRIR-SITE.bat (ele já apaga .next antes de iniciar).
+
+Login de teste: admin@example.com / admin123

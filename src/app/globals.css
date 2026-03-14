@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-slate-800 antialiased;
+    background: linear-gradient(180deg, #fefce8 0%, #fef9c3 25%, #fef3c7 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2.5xl bg-white border border-slate-200/80;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.04), inset 0 1px 0 0 rgb(255 255 255 / 0.06);
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300;
+  }
+  .card-hover:hover {
+    box-shadow: 0 8px 30px -8px rgb(15 23 42 / 0.12), 0 4px 12px -4px rgb(0 0 0 / 0.06);
+    border-color: rgb(226 232 240);
+  }
+
+  .card-chic {
+    @apply rounded-2.5xl bg-white/95 border border-white/60 transition-all duration-300;
+    box-shadow: 0 4px 24px -4px rgb(15 23 42 / 0.08), 0 2px 8px -2px rgb(0 0 0 / 0.04), inset 0 1px 0 0 rgb(255 255 255 / 0.08);
+  }
+  .card-chic:hover {
+    box-shadow: 0 12px 40px -12px rgb(15 23 42 / 0.14);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed;
+    background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.06), inset 0 1px 0 0 rgb(255 255 255 / 0.12);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #1e40af 0%, #0f172a 100%);
+    box-shadow: 0 4px 12px -2px rgb(30 64 175 / 0.4);
+  }
+  .btn-primary:focus-visible {
+    outline: 2px solid rgba(217, 119, 6, 0.5);
+    outline-offset: 2px;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-medium text-slate-700 transition-all duration-200 focus:outline-none disabled:opacity-60;
+    background-color: white;
+    border: 1px solid rgb(226 232 240);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background-color: rgb(248 250 252);
+    border-color: rgb(203 213 225);
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:outline-none;
+  }
+  .input::placeholder {
+    color: rgb(148 163 184);
+  }
+  .input:focus {
+    border-color: #1e40af;
+    box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.2);
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-700 mb-1.5;
+  }
+
+  .page-heading {
+    @apply text-2xl font-bold tracking-tight font-display;
+    color: #0f172a;
+  }
+
+  .heading-display {
+    @apply font-display font-bold tracking-tight text-english-navy;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center rounded-lg px-2.5 py-0.5 text-xs font-medium;
+    background-color: rgb(236 253 245);
+    color: rgb(4 120 87);
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center rounded-lg px-2.5 py-0.5 text-xs font-medium;
+    background-color: rgb(255 251 235);
+    color: rgb(180 83 9);
+  }
+
+  .badge-danger {
+    @apply inline-flex items-center rounded-lg px-2.5 py-0.5 text-xs font-medium;
+    background-color: rgb(254 226 226);
+    color: rgb(185 28 28);
+  }
+}
+
+/* Fundos tema aulas de inglês */
+.bg-english-hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 40%, #2563eb 100%);
+}
+
+.bg-english-soft {
+  background: linear-gradient(180deg, #fefce8 0%, #fef9c3 50%, #fef3c7 100%);
+}
+
+.bg-english-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231e40af' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Layout chique: header com brilho sutil */
+.header-chic {
+  background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.95) 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 1px 0 0 rgba(255,255,255,0.8) inset, 0 2px 8px -4px rgba(15,23,42,0.06);
+}
+
+/* Textura sutil (use junto com bg-english-soft ou outro fundo) */
+.bg-paper {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+}
+
